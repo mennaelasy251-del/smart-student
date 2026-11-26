@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d97898">
+<title>Smart Student</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #fff7f8;
+    color: #514047;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #edabc0, #d97898);
+    color: white;
+    padding: 28px 15px;
+    text-align: center;
+    border-radius: 0 0 28px 28px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.container {
+    width: 92%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.welcome {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.welcome h2 {
+    color: #b65b7c;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #927b83;
+    line-height: 1.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.stat {
+    background: white;
+    border: 1px solid #f1d3de;
+    border-radius: 16px;
+    text-align: center;
+    padding: 17px 5px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: #c25e83;
+    margin-bottom: 7px;
+}
+
+.stat span {
+    font-size: 12px;
+    color: #927b83;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    border: 1px solid #f1d3de;
+    border-radius: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px #e9cbd233;
+}
+
+.section h2 {
+    color: #b65b7c;
+    font-size: 20px;
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin: 12px 0 7px;
+    color: #765965;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #eacbd5;
+    background: #fffafb;
+    padding: 13px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    color: #514047;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #d97898;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 11px;
+    padding: 12px 17px;
+    font-size: 14px;
+}
+
+.primary {
+    width: 100%;
+    background: #d97898;
+    color: white;
+    margin-top: 17px;
+}
+
+.secondary {
+    background: #f5e2e9;
+    color: #98556f;
+}
+
+.danger {
+    background: #f8e5e3;
+    color: #a34d4d;
+}
+
+.task {
+    border: 1px solid #f0d5de;
+    background: #fffafb;
+    padding: 15px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.task.completed {
+    opacity: .65;
+    background: #faf5f6;
+}
+
+.task.completed .task-name {
+    text-decoration: line-through;
+}
+
+.task-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.task-name {
+    color: #a94f70;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.task-info {
+    color: #947b84;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 8px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.task-actions button {
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #a58c96;
+    font-size: 14px;
+}
+
+.progress {
+    background: #f5e4e9;
+    height: 13px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 13px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #e99eb8, #ca6289);
+    transition: width .3s;
+}
+
+.progress-label {
+    font-size: 13px;
+    color: #927b83;
+    margin-top: 9px;
+}
+
+.timer {
+    text-align: center;
+}
+
+.timer-mode {
+    color: #957b85;
+    margin: 10px 0;
+}
+
+.clock {
+    font-size: 57px;
+    font-weight: bold;
+    direction: ltr;
+    color: #d97898;
+    margin: 18px 0;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.timer-buttons button {
+    background: #d97898;
+    color: white;
+}
+
+.timer-buttons .light {
+    background: #f4e1e7;
+    color: #98556f;
+}
+
+.timer-note {
+    color: #9b828c;
+    font-size: 13px;
+    margin-top: 17px;
+}
+
+footer {
+    text-align: center;
+    color: #a58c96;
+    padding: 25px 10px;
+    font-size: 13px;
+}
+
+@media(max-width:480px) {
+    .clock {
+        font-size: 46px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Student 🎀</h1>
+    <p>نظمي وقتك، أنجزي مهامك، وحققي أهدافك</p>
+</header>
+
+<main class="container">
+
+    <div class="welcome">
+        <h2>أهلاً بكِ في عالم الإنجاز 🌷</h2>
+        <p>كل مهمة تنجزيها هي خطوة جديدة نحو حلمك.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalTasks">0</strong>
+            <span>كل المهام</span>
+        </div>
+
+        <div class="stat">
+            <strong id="doneTasks">0</strong>
+            <span>مكتملة</span>
+        </div>
+
+        <div class="stat">
+            <strong id="remainingTasks">0</strong>
+            <span>متبقية</span>
+        </div>
+    </div>
+
+    <section class="section">
+        <h2>✨ أضيفي مهمة جديدة</h2>
+
+        <form id="taskForm">
+            <label for="taskName">اسم المهمة</label>
+            <input id="taskName" type="text"
+                placeholder="مثلاً: حل واجب الرياضيات" required>
+
+            <label for="taskSubject">المادة</label>
+            <input id="taskSubject" type="text"
+                placeholder="مثلاً: الرياضيات" required>
+
+            <label for="taskDate">تاريخ المهمة</label>
+            <input id="taskDate" type="date">
+
+            <label for="taskTime">الوقت</label>
+            <input id="taskTime" type="time">
+
+            <label for="taskNote">ملاحظات (اختياري)</label>
+            <textarea id="taskNote"
+                placeholder="اكتبي أي تفاصيل عن المهمة..."></textarea>
+
+            <button class="primary" type="submit" id="submitBtn">
+                + إضافة المهمة
+            </button>
+        </form>
+    </section>
+
+    <section class="section">
+        <h2>📚 قائمة مهامي</h2>
+
+        <div id="tasksList">
+            <div class="empty">لسه مفيش مهام، أضيفي أول مهمة 🌸</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🏆 إنجازاتي</h2>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p class="progress-label" id="progressText">
+            أنجزتِ 0% من مهامك
+        </p>
+    </section>
+
+    <section class="section timer">
+        <h2>⏰ مؤقت المذاكرة</h2>
+
+        <p class="timer-mode" id="timerMode">
+            📚 وقت المذاكرة
+        </p>
+
+        <div class="clock" id="clock">50:00</div>
+
+        <div class="timer-buttons">
+            <button onclick="startTimer()">ابدئي</button>
+            <button class="light" onclick="pauseTimer()">إيقاف</button>
+            <button class="light" onclick="resetTimer()">إعادة ضبط</button>
+        </div>
+
+        <p class="timer-note">
+            50 دقيقة مذاكرة + 10 دقائق راحة 🌷
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Smart Student © 2026
+    <p>ابدئي اليوم، وافتخري بإنجازك غداً 💗</p>
+</footer>
+
+<script>
+
+const STORAGE_KEY = "smartStudentTasks";
+
+let tasks = [];
+
+try {
+    const savedTasks = localStorage.getItem(STORAGE_KEY);
+    tasks = savedTasks ? JSON.parse(savedTasks) : [];
+
+    if (!Array.isArray(tasks)) {
+        tasks = [];
+    }
+} catch (error) {
+    tasks = [];
+}
+
+let editingId = null;
+
+const taskForm = document.getElementById("taskForm");
+
+function saveTasks() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function updateStats() {
+    const total = tasks.length;
+    const done = tasks.filter(task => task.completed).length;
+    const remaining = total - done;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((done / total) * 100);
+
+    document.getElementById("totalTasks").textContent = total;
+    document.getElementById("doneTasks").textContent = done;
+    document.getElementById("remainingTasks").textContent = remaining;
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        "أنجزتِ " + percentage + "% من مهامك";
+}
+
+function renderTasks() {
+    const list = document.getElementById("tasksList");
+
+    list.innerHTML = "";
+
+    if (tasks.length === 0) {
+        list.innerHTML =
+            '<div class="empty">لسه مفيش مهام، أضيفي أول مهمة 🌸</div>';
+
+        updateStats();
+        return;
+    }
+
+    const sortedTasks = [...tasks].sort((a, b) => {
+        if (a.completed !== b.completed) {
+            return Number(a.completed) - Number(b.completed);
+        }
+
+        return (a.date || "").localeCompare(b.date || "");
+    });
+
+    sortedTasks.forEach(task => {
+        const card = document.createElement("div");
+
+        card.className = "task" +
+            (task.completed ? " completed" : "");
+
+        const top = document.createElement("div");
+        top.className = "task-top";
+
+        const name = document.createElement("div");
+        name.className = "task-name";
+        name.textContent = task.name;
+
+        const status = document.createElement("span");
+        status.textContent = task.completed ? "✓" : "📌";
+
+        top.appendChild(name);
+        top.appendChild(status);
+
+        const info = document.createElement("div");
+        info.className = "task-info";
+
+        info.textContent =
+            "📚 المادة: " + task.subject +
+            (task.date ? "\n📅 التاريخ: " + task.date : "") +
+            (task.time ? "\n⏰ الوقت: " + task.time : "") +
+            (task.note ? "\n📝 ملاحظة: " + task.note : "");
+
+        info.style.whiteSpace = "pre-line";
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const completeBtn = document.createElement("button");
+        completeBtn.className = "secondary";
+        completeBtn.textContent = task.completed
+            ? "إلغاء الإنجاز"
+            : "✓ تم الإنجاز";
+
+        completeBtn.onclick = () => toggleTask(task.id);
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "secondary";
+        editBtn.textContent = "تعديل";
+
+        editBtn.onclick = () => editTask(task.id);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "danger";
+        deleteBtn.textContent = "حذف";
+
+        deleteBtn.onclick = () => deleteTask(task.id);
+
+        actions.appendChild(completeBtn);
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
+        card.appendChild(top);
+        card.appendChild(info);
+        card.appendChild(actions);
+
+        list.appendChild(card);
+    });
+
+    updateStats();
+}
+
+taskForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("taskName").value.trim();
+    const subject = document.getElementById("taskSubject").value.trim();
+    const date = document.getElementById("taskDate").value;
+    const time = document.getElementById("taskTime").value;
+    const note = document.getElementById("taskNote").value.trim();
+
+    if (!name || !subject) {
+        alert("اكتبي اسم المهمة والمادة أولاً.");
+        return;
+    }
+
+    if (editingId !== null) {
+        const task = tasks.find(item => item.id === editingId);
+
+        if (task) {
+            task.name = name;
+            task.subject = subject;
+            task.date = date;
+            task.time = time;
+            task.note = note;
+        }
+
+        editingId = null;
+        document.getElementById("submitBtn").textContent =
+            "+ إضافة المهمة";
+
+    } else {
+        tasks.push({
+            id: Date.now() + Math.random(),
+            name,
+            subject,
+            date,
+            time,
+            note,
+            completed: false
+        });
+    }
+
+    saveTasks();
+    renderTasks();
+    taskForm.reset();
+
+    alert("تم حفظ المهمة بنجاح 🌸");
+});
+
+function toggleTask(id) {
+    const task = tasks.find(item => item.id === id);
+
+    if (!task) return;
+
+    task.completed = !task.completed;
+
+    saveTasks();
+    renderTasks();
+}
+
+function deleteTask(id) {
+    if (!confirm("هل تريدين حذف هذه المهمة؟")) return;
+
+    tasks = tasks.filter(item => item.id !== id);
+
+    if (editingId === id) {
+        editingId = null;
+        taskForm.reset();
+
+        document.getElementById("submitBtn").textContent =
+            "+ إضافة المهمة";
+    }
+
+    saveTasks();
+    renderTasks();
+}
+
+function editTask(id) {
+    const task = tasks.find(item => item.id === id);
+
+    if (!task) return;
+
+    editingId = id;
+
+    document.getElementById("taskName").value = task.name;
+    document.getElementById("taskSubject").value = task.subject;
+    document.getElementById("taskDate").value = task.date || "";
+    document.getElementById("taskTime").value = task.time || "";
+    document.getElementById("taskNote").value = task.note || "";
+
+    document.getElementById("submitBtn").textContent =
+        "حفظ التعديلات";
+
+    document.getElementById("taskForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// مؤقت المذاكرة
+
+const STUDY_TIME = 50 * 60;
+const BREAK_TIME = 10 * 60;
+
+let isStudy = true;
+let remaining = STUDY_TIME;
+let timerInterval = null;
+
+function updateTimer() {
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    document.getElementById("clock").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+    document.getElementById("timerMode").textContent =
+        isStudy ? "📚 وقت المذاكرة" : "☕ وقت الراحة";
+}
+
+function startTimer() {
+    if (timerInterval !== null) return;
+
+    timerInterval = setInterval(() => {
+        remaining--;
+
+        if (remaining <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            isStudy = !isStudy;
+            remaining = isStudy ? STUDY_TIME : BREAK_TIME;
+
+            updateTimer();
+
+            alert(isStudy
+                ? "انتهت الراحة! حان وقت المذاكرة 🌸"
+                : "أحسنتِ! انتهت جلسة المذاكرة. استريحي 10 دقائق ☕"
+            );
+
+            startTimer();
+            return;
+        }
+
+        updateTimer();
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetTimer() {
+    pauseTimer();
+    isStudy = true;
+    remaining = STUDY_TIME;
+    updateTimer();
+}
+
+// تشغيل الموقع
+
+renderTasks();
+updateTimer();
+
+</script>
+
+</body>
+</html>
